@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Machine Learning — Autumn 2026-27, IIT Kharagpur</title>
+<meta name="description" content="Introduction to Machine Learning (AI21201, Autumn 2026-27), Department of Artificial Intelligence, IIT Kharagpur. Lecture slides and tutorials for the second half, taught by Soumen Basu.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { font-family: "Trebuchet MS", Arial, Helvetica, sans-serif; }
+html { scroll-behavior: smooth; }
+body { margin: 30px 0; padding: 0; background: #EFEFEF; font-size: 12px; color: #6B6B6B; }
+h1, h2, h3 { margin: 0; padding: 0; font-weight: normal; color: #000; }
+p, ol, ul { line-height: 24px; }
+a { color: #1772d0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+#page { width: 1040px; max-width: 100%; margin: 0 auto; background: #FFFFFF; }
+#logo { text-align: center; padding: 20px 20px 10px; }
+#logo h1 { font-family: 'Titillium Web', sans-serif; font-size: 32px; color: #174b3f; }
+#logo h2 { font-size: 19px; padding-top: 6px; }
+.menubar { display: block; font-size: 19px; color: #000; padding-top: 22px; }
+.subline { display: block; font-size: 17.5px; color: #777; line-height: 24px; }
+.subline:first-of-type { padding-top: 14px; }
+
+#content { padding: 10px 20px 30px; font-size: 14px; }
+#content > h2 { font-size: 26px; padding: 26px 0 0; scroll-margin-top: 10px; }
+#content h3 { font-size: 16px; padding-top: 12px; }
+#content p { margin: 10px 0; }
+
+table#topics { width: 85%; font-size: 14px; color: #6B6B6B; }
+table#topics td { padding: 2px 4px; }
+
+/* staff */
+.instructor { display: inline-block; width: 150px; text-align: center; margin: 14px 20px 0 0; vertical-align: top; }
+.instructorphoto img { height: 120px; width: 120px; object-fit: cover; border-radius: 20px; margin-bottom: 8px; }
+.tbd { display: inline-flex; align-items: center; justify-content: center; height: 120px; width: 120px; border-radius: 20px; background: #EEE; color: #999; font-size: 15px; margin-bottom: 8px; }
+
+/* grading */
+table.grading { border-collapse: collapse; font-size: 14px; color: #000; margin-top: 8px; }
+table.grading td { padding: 6px 14px 6px 0; border-bottom: 1px solid #DDD; }
+table.grading td.pct { text-align: right; font-weight: bold; }
+
+/* schedule (as on learning3d) */
+table.schedule { width: 100%; border-collapse: collapse; background: white; font-size: medium; color: #000; border: 1px solid #000; }
+table.schedule th { font-weight: bold; padding: 5px; border: 1px solid #000; }
+.schedule td { border: 1px solid #000; padding: 5px; vertical-align: middle; }
+.schedule td.c { text-align: center; }
+.schedule_week { font-size: small; background-color: #CCF; color: #000; text-align: center; }
+.schedule_exam { background-color: #FDD; font-weight: bold; }
+.schedule td:nth-child(3) { width: 40%; }
+.schedule td:nth-child(4) { width: 13%; }
+
+.schedule td:nth-child(1) { width: 6%; }
+.bk { color: #444; font-style: italic; }
+
+/* assignments (as on learning3d) */
+ul#archive { list-style-type: none; margin: 10px 0 0; padding: 0; }
+ul#archive li { padding: 8px 0 8px 2px; }
+ul#archive li span.atitle { color: #8d0016; font-weight: bold; font-family: 'Titillium Web', sans-serif; font-size: 15px; }
+ul#archive li p { margin: 2px 0 0; }
+
+.policy li { margin-bottom: 2px; }
+#footer p { text-align: center; color: #777; font-size: 12px; }
+#footer a { color: #5D5D5D; }
+@media (max-width: 760px) {  table.schedule { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div id="page">
+
+  <div id="logo">
+    <h1>AI21201: Introduction to Machine Learning</h1>
+    <h2>Autumn 2026-27</h2>
+    <span class="menubar">[ <a href="#overview">Home</a> | <a href="#schedule">Lectures</a> | <a href="#tutorials">Tutorials</a> | <a href="#references">References</a> | <a href="index.html">Instructor</a> ]</span>
+    <span class="subline">Instructor (second half): <a href="index.html">Soumen Basu</a> &nbsp;·&nbsp; Department of Artificial Intelligence, IIT Kharagpur</span>
+    <span class="subline">Audience: 2nd-year undergraduates</span>
+  </div>
+
+  <div id="content">
+
+    <h2 id="overview">Course Description</h2>
+    <p>This is an introductory course on machine learning for second-year undergraduates. The course is co-taught with Prof. Adway Mitra; this page covers the second half, which I taught. It introduces neural networks, starting from the perceptron, and then turns to unsupervised learning: how to find structure in unlabelled data through different notions of a cluster. In particular, this half covers topics including:</p>
+    <table id="topics">
+      <tr><td>• Perceptron and Multi-Layer Perceptrons</td><td>• Clustering Foundations and K-Means</td></tr>
+      <tr><td>• Hierarchical and Density-Based Clustering</td><td>• Gaussian Mixture Models and the EM Algorithm</td></tr>
+      <tr><td>• Spectral Clustering</td><td>• Principal Component Analysis (tutorial)</td></tr>
+    </table>
+
+    <!--h2 id="staff">Course Staff</h2>
+    <p>For questions on the second half, please email <a href="mailto:soumen@ai.iitkgp.ac.in">soumen@ai.iitkgp.ac.in</a>. Office hours: Mon, Tue, 5:30-6:30 PM, or by appointment, at Room 5, 702 CRR Building (6th Floor), AI Faculty Complex.</p>
+    <h3>Course Instructor (second half)</h3>
+    <div class="instructor">
+      <a href="index.html"><div class="instructorphoto"><img src="assets/photo.jpg" alt="Soumen Basu"></div><div>Soumen Basu</div></a>
+    </div-->
+
+    <h2 id="schedule">Lectures</h2>
+    <p>Lecture slides are linked from each topic.</p>
+    <table class="schedule">
+      <tr><th>#</th><th>Topic (slides)</th><th>Suggested Reading</th><th>Tutorials</th></tr>
+      <tr><td class="schedule_week" colspan="4">NEURAL NETWORKS</td></tr>
+      <tr><td class="c">1</td><td><a href="https://drive.google.com/file/d/1nx73hH8mZmR3Xs7Fmnc4FGh-I9zutYzZ/view">Perceptron and Multi-Layer Perceptrons</a></td><td><span class="bk">Bishop, Pattern Recognition and Machine Learning, Ch. 5 [B1]</span></td><td class="c"></td></tr>
+      <tr><td class="schedule_week" colspan="4">UNSUPERVISED LEARNING</td></tr>
+      <tr><td class="c">2</td><td><a href="https://drive.google.com/file/d/1yxh8MkMJ-JGZsYJKt_X8wNM2AwLO7-cg/view">Clustering Foundations and K-Means</a></td><td><span class="bk">Hastie, Tibshirani &amp; Friedman, The Elements of Statistical Learning, Ch. 14 [B2]</span></td><td class="c"><a href="https://drive.google.com/file/d/1iQg_3GCCpB1PrK3K0HFrBe8c8f7tHDx_/view">Tutorial 1</a></td></tr>
+      <tr><td class="c">3</td><td><a href="https://drive.google.com/file/d/1hmOUKXIF2UuJrO7W9G5Qg5JCRkOBL0nG/view">Density-Based Clustering</a></td><td><span class="bk">Ester et al., A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise (DBSCAN), KDD 1996</span></td><td class="c"></td></tr>
+      <tr><td class="c">4</td><td><a href="https://drive.google.com/file/d/1Ss0euugJpL4jNl2eaRc5SKDy37YzImUq/view">Gaussian Mixture Models and the EM Algorithm</a></td><td><span class="bk">Bishop, Pattern Recognition and Machine Learning, Ch. 9.2 [B1]</span></td><td class="c"></td></tr>
+      <tr><td class="c">5</td><td><a href="https://drive.google.com/file/d/1Mc1q6B2cRnYD-gpjZ2NsVwt-vK7k1HDL/view">Spectral Clustering</a></td><td><a href="https://arxiv.org/abs/0711.0189">A Tutorial on Spectral Clustering</a></td><td class="c"></td></tr>
+      <tr><td class="c">5</td><td><a href="#">Principal Component Analysis</a></td><td><span class="bk">Bishop, Pattern Recognition and Machine Learning, Ch. 12.1 [B1]</span></td><td class="c"><a href="https://drive.google.com/file/d/1e5JvVlQziqeb6N6xCrS40slosa9XJqiD/view">Tutorial 2</a></td></tr>
+    </table>
+
+    <h2 id="tutorials">Tutorials</h2>
+    <ul id="archive">
+      <li><span class="atitle"><a href="https://drive.google.com/file/d/1iQg_3GCCpB1PrK3K0HFrBe8c8f7tHDx_/view" style="color:#8d0016">Tutorial 1</a></span><p>Artificial neural networks, K-means and hierarchical clustering.</p></li>
+      <li><span class="atitle"><a href="https://drive.google.com/file/d/1e5JvVlQziqeb6N6xCrS40slosa9XJqiD/view" style="color:#8d0016">Tutorial 2</a></span><p>Clustering, Gaussian mixture models and PCA.</p></li>
+    </ul>
+
+    <h2 id="references">Reference Books</h2>
+    <p>
+      [B1] C. M. Bishop, <i>Pattern Recognition and Machine Learning</i>, Springer, 2006.<br>
+      [B2] T. Hastie, R. Tibshirani and J. Friedman, <i>The Elements of Statistical Learning</i>, 2nd ed., Springer, 2009.
+    </p>
+  </div>
+
+  <div id="footer"><p>© 2026 Soumen Basu · <a href="index.html">Back to homepage</a></p></div>
+</div>
+</body>
+</html>

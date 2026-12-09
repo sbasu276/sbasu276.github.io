@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI60208: Advanced Computer Vision — Spring 2026-27, IIT Kharagpur</title>
+<meta name="description" content="Advanced Computer Vision (Spring 2026-27), Department of Artificial Intelligence, IIT Kharagpur. Instructor: Soumen Basu.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { font-family: "Trebuchet MS", Arial, Helvetica, sans-serif; }
+html { scroll-behavior: smooth; }
+body { margin: 30px 0; padding: 0; background: #EFEFEF; font-size: 12px; color: #6B6B6B; }
+h1, h2, h3 { margin: 0; padding: 0; font-weight: normal; color: #000; }
+p, ol, ul { line-height: 24px; }
+a { color: #1772d0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+#page { width: 1040px; max-width: 100%; margin: 0 auto; background: #FFFFFF; }
+#logo { text-align: center; padding: 20px 20px 10px; }
+#logo h1 { font-family: 'Titillium Web', sans-serif; font-size: 32px; color: #174b3f; }
+#logo h2 { font-size: 19px; padding-top: 6px; }
+.menubar { display: block; font-size: 19px; color: #000; padding-top: 22px; }
+.subline { display: block; font-size: 17.5px; color: #777; line-height: 24px; }
+.subline:first-of-type { padding-top: 14px; }
+
+#content { padding: 10px 20px 30px; font-size: 14px; }
+#content > h2 { font-size: 26px; padding: 26px 0 0; scroll-margin-top: 10px; }
+#content h3 { font-size: 16px; padding-top: 12px; }
+#content p { margin: 10px 0; }
+
+table#topics { width: 85%; font-size: 14px; color: #6B6B6B; }
+table#topics td { padding: 2px 4px; }
+
+/* staff */
+.instructor { display: inline-block; width: 150px; text-align: center; margin: 14px 20px 0 0; vertical-align: top; }
+.instructorphoto img { height: 120px; width: 120px; object-fit: cover; border-radius: 20px; margin-bottom: 8px; }
+.tbd { display: inline-flex; align-items: center; justify-content: center; height: 120px; width: 120px; border-radius: 20px; background: #EEE; color: #999; font-size: 15px; margin-bottom: 8px; }
+
+/* grading */
+table.grading { border-collapse: collapse; font-size: 14px; color: #000; margin-top: 8px; }
+table.grading td { padding: 6px 14px 6px 0; border-bottom: 1px solid #DDD; }
+table.grading td.pct { text-align: right; font-weight: bold; }
+
+/* schedule (as on learning3d) */
+table.schedule { width: 100%; border-collapse: collapse; background: white; font-size: medium; color: #000; border: 1px solid #000; }
+table.schedule th { font-weight: bold; padding: 5px; border: 1px solid #000; }
+.schedule td { border: 1px solid #000; padding: 5px; vertical-align: middle; }
+.schedule td.c { text-align: center; }
+.schedule_week { font-size: small; background-color: #CCF; color: #000; text-align: center; }
+.schedule_exam { background-color: #FDD; font-weight: bold; }
+.schedule td:nth-child(4) { width: 32%; }
+.schedule td:nth-child(5) { width: 15%; }
+.schedule td:nth-child(2) { width: 11%; }
+.schedule td:nth-child(1) { width: 6%; }
+.bk { color: #444; font-style: italic; }
+
+/* assignments (as on learning3d) */
+ul#archive { list-style-type: none; margin: 10px 0 0; padding: 0; }
+ul#archive li { padding: 8px 0 8px 2px; }
+ul#archive li span.atitle { color: #8d0016; font-weight: bold; font-family: 'Titillium Web', sans-serif; font-size: 15px; }
+ul#archive li p { margin: 2px 0 0; }
+
+.policy li { margin-bottom: 2px; }
+#footer p { text-align: center; color: #777; font-size: 12px; }
+#footer a { color: #5D5D5D; }
+@media (max-width: 760px) { .schedule td:nth-child(2), table.schedule th:nth-child(2) { display: none; } table.schedule { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div id="page">
+
+  <div id="logo">
+    <h1>AI60208: Advanced Computer Vision</h1>
+    <h2>Spring 2026-27</h2>
+    <span class="menubar">[ <a href="#overview">Overview</a> | <a href="#schedule">Schedule</a> | <a href="#assignments">Assignments</a> | <a href="#late-policy">Late Policy</a> | <a href="#integrity">Academic Integrity Policy</a> ]</span>
+    <span class="subline">Instructor: <a href="index.html">Soumen Basu</a> </span>
+    <span class="subline">L-T-P: 3-0-0 &nbsp;·&nbsp; Credits: 3 &nbsp;·&nbsp; Class slots and venue: TBA</span>
+    <span class="subline">Audience: 3rd/ 4th year UG; 1st/ 2nd year PG; PhD/ RS</span>
+    <br>
+    <h3>Please email the instructor at <a href="mailto:soumen@ai.iitkgp.ac.in">soumen@ai.iitkgp.ac.in</a> for course matters. <br> Office hours: Wed 5:30-6:30 PM, or by appointment, 702 CRR Building (6th Floor), AI Faculty Complex.</h3>
+    
+  </div>
+
+  <div id="content">
+
+    <h2 id="overview">Overview</h2>
+    <p>Computer vision has moved from hand-designed pipelines to large, learned models that reason about geometry, motion and language together. This course covers that modern landscape: how multi-view geometry meets transformers, how scenes are represented and rendered in 3D, how video is modelled in space and time, and how foundation models are pre-trained and adapted. It ends with emerging directions such as world models, JEPA and vision-language-action models.</p>
+    <!--table id="topics">
+      <tr><td>• Projective and Multi-view Geometry, Feed-forward 3D Reconstruction</td><td>• Vision Transformers and Hierarchical Architectures</td></tr>
+      <tr><td>• Query-based Detection and Segmentation (DETR, MaskFormer)</td><td>• State-Space and Linear-RNN Vision Backbones</td></tr>
+      <tr><td>• Neural 3D Vision: Point Clouds, Neural Fields, NeRF</td><td>• 3D Gaussian Splatting</td></tr>
+      <tr><td>• Spatiotemporal Models and Video Understanding</td><td>• Self-supervised and Masked Representation Learning</td></tr>
+      <tr><td>• Vision Foundation Models (CLIP, SAM, DINO) and PEFT</td><td>• World Models, JEPA, Vision-Language-Action Models</td></tr>
+    </table-->
+    <p>The course is lecture-based, and grades are determined by four programming assignments and two examinations. The course requires good coding skills (Python, PyTorch) and a background in Visual Computing or Deep Learning, or an equivalent course.</p>
+    <table class="grading">
+      <tr><td>Assignments (4 × 10%)</td><td class="pct">40%</td></tr>
+      <tr><td>Mid-semester examination</td><td class="pct">30%</td></tr>
+      <tr><td>End-semester examination</td><td class="pct">30%</td></tr>
+    </table>
+    
+    <h2 id="schedule">Schedule</h2>
+    <p>This schedule is preliminary and subject to change as the term evolves. Lecture slides will be linked from the topic, and dates will be added.</p>
+    <!-- To link slides: wrap the topic text in <a href="SLIDES_URL">...</a>. Add dates in the second column, e.g. Mon 01/04/2027. -->
+    <table class="schedule">
+      <tr><th>Lecture</th><th>Date</th><th>Topic</th><th>Suggested Reading</th><th>Assignments</th></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 1</td></tr>
+<tr><td class="c">1</td><td class="c"></td><td>Introduction: image and video data, taxonomy of vision tasks</td><td><span class="bk">Szeliski, Computer Vision: Algorithms and Applications [B1]</span></td><td></td></tr>
+<tr><td class="c">2</td><td class="c"></td><td>Projective Geometry and Camera Calibration</td><td><span class="bk">Hartley &amp; Zisserman, Multiple View Geometry [B2]</span></td><td></td></tr>
+<tr><td class="c">3</td><td class="c"></td><td>Epipolar Geometry: Essential and Fundamental Matrices</td><td><span class="bk">Hartley &amp; Zisserman, Multiple View Geometry [B2]</span></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 2</td></tr>
+<tr><td class="c">4</td><td class="c"></td><td>Stereo, Structure from Motion and Bundle Adjustment</td><td><span class="bk">Szeliski, Computer Vision: Algorithms and Applications [B1]</span></td><td></td></tr>
+<tr><td class="c">5</td><td class="c"></td><td>Feed-forward 3D Reconstruction: Pose-free Methods, Multi-view Transformers</td><td><a href="https://arxiv.org/abs/2312.14132">DUSt3R: Geometric 3D Vision Made Easy</a><br><br><a href="https://arxiv.org/abs/2503.11651">VGGT: Visual Geometry Grounded Transformer</a></td><td>Assignment 1 Out</td></tr>
+<tr><td class="c">6</td><td class="c"></td><td>Vision Transformers I: Patch Embeddings, Positional Encodings, Self-Attention</td><td><a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 3</td></tr>
+<tr><td class="c">7</td><td class="c"></td><td>Vision Transformers II: ViT vs CNN Inductive Bias</td><td><a href="https://arxiv.org/abs/2108.08810">Do Vision Transformers See Like Convolutional Neural Networks?</a></td><td></td></tr>
+<tr><td class="c">8</td><td class="c"></td><td>Hierarchical Transformers: Swin, PVT</td><td><a href="https://arxiv.org/abs/2103.14030">Swin Transformer: Hierarchical Vision Transformer using Shifted Windows</a><br><br><a href="https://arxiv.org/abs/2102.12122">Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions</a></td><td></td></tr>
+<tr><td class="c">9</td><td class="c"></td><td>End-to-end Detection: DETR, Bipartite Matching, Object Queries</td><td><a href="https://arxiv.org/abs/2005.12872">End-to-End Object Detection with Transformers</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 4</td></tr>
+<tr><td class="c">10</td><td class="c"></td><td>Query-based Detectors: Deformable DETR, Conditional DETR</td><td><a href="https://arxiv.org/abs/2010.04159">Deformable DETR: Deformable Transformers for End-to-End Object Detection</a><br><br><a href="https://arxiv.org/abs/2108.06152">Conditional DETR for Fast Training Convergence</a></td><td>Assignment 1 Due<br>Assignment 2 Out</td></tr>
+<tr><td class="c">11</td><td class="c"></td><td>Query-based Detectors: DINO-DETR</td><td><a href="https://arxiv.org/abs/2203.03605">DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection</a></td><td></td></tr>
+<tr><td class="c">12</td><td class="c"></td><td>Transformer-based Segmentation: MaskFormer</td><td><a href="https://arxiv.org/abs/2107.06278">Per-Pixel Classification is Not All You Need for Semantic Segmentation</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 5</td></tr>
+<tr><td class="c">13</td><td class="c"></td><td>Transformer-based Segmentation: Mask2Former</td><td><a href="https://arxiv.org/abs/2112.01527">Masked-attention Mask Transformer for Universal Image Segmentation</a></td><td></td></tr>
+<tr><td class="c">14</td><td class="c"></td><td>Beyond Transformers and Convolutions: Vision Mamba, Vision-RWKV</td><td><a href="https://arxiv.org/abs/2401.09417">Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model</a><br><br><a href="https://arxiv.org/abs/2403.02308">Vision-RWKV: Efficient and Scalable Visual Perception with RWKV-Like Architectures</a></td><td></td></tr>
+<tr><td class="c">15</td><td class="c"></td><td>3D Representations: Point Clouds, Voxels, Meshes, Neural Fields</td><td></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 6</td></tr>
+<tr><td class="c">16</td><td class="c"></td><td>Point Cloud Processing: PointNet, Registration (ICP)</td><td><a href="https://arxiv.org/abs/1612.00593">PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation</a></td><td>Assignment 2 Due<br>Assignment 3 Out</td></tr>
+<tr><td class="c">17</td><td class="c"></td><td>Voxels, Surface Normals, Implicit Surfaces: SDF / DeepSDF</td><td><a href="https://arxiv.org/abs/1901.05103">DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation</a></td><td></td></tr>
+<tr><td class="c">18</td><td class="c"></td><td>Neural Radiance Fields: Volume Rendering, Positional Encoding, Ray Sampling</td><td><a href="https://arxiv.org/abs/2003.08934">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 7</td></tr>
+<tr><td class="c">19</td><td class="c"></td><td>3D Gaussian Splatting I: Explicit Representation, Differentiable Rasterization</td><td><a href="https://arxiv.org/abs/2308.04079">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a></td><td></td></tr>
+<tr><td class="c">20</td><td class="c"></td><td>3D Gaussian Splatting II: Adaptive Density Control, Real-time Rendering</td><td></td><td></td></tr>
+<tr><td class="c">21</td><td class="c"></td><td>Spatiotemporal CNNs: C3D</td><td><a href="https://arxiv.org/abs/1412.0767">Learning Spatiotemporal Features with 3D Convolutional Networks</a></td><td></td></tr>
+<tr><td class="schedule_week schedule_exam" colspan="5">MID-SEMESTER EXAMINATION</td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 8</td></tr>
+<tr><td class="c">22</td><td class="c"></td><td>Two-stream Networks: I3D, SlowFast</td><td><a href="https://arxiv.org/abs/1705.07750">Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset</a><br><br><a href="https://arxiv.org/abs/1812.03982">SlowFast Networks for Video Recognition</a></td><td>Assignment 3 Due</td></tr>
+<tr><td class="c">23</td><td class="c"></td><td>Spatiotemporal Transformers: TimeSformer, ViViT</td><td><a href="https://arxiv.org/abs/2102.05095">Is Space-Time Attention All You Need for Video Understanding?</a><br><br><a href="https://arxiv.org/abs/2103.15691">ViViT: A Video Vision Transformer</a></td><td>Assignment 4 Out</td></tr>
+<tr><td class="c">24</td><td class="c"></td><td>Spatiotemporal Transformers: Video Swin</td><td><a href="https://arxiv.org/abs/2106.13230">Video Swin Transformer</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 9</td></tr>
+<tr><td class="c">25</td><td class="c"></td><td>Video Applications: Temporal Action Localization</td><td></td><td></td></tr>
+<tr><td class="c">26</td><td class="c"></td><td>Video Applications: Object Tracking</td><td></td><td></td></tr>
+<tr><td class="c">27</td><td class="c"></td><td>Self-supervised Learning: Pretext Tasks, Contrastive Learning</td><td><a href="https://arxiv.org/abs/2002.05709">A Simple Framework for Contrastive Learning of Visual Representations</a><br><br><a href="https://arxiv.org/abs/1911.05722">Momentum Contrast for Unsupervised Visual Representation Learning</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 10</td></tr>
+<tr><td class="c">28</td><td class="c"></td><td>Masked Image Modeling: MAE</td><td><a href="https://arxiv.org/abs/2111.06377">Masked Autoencoders Are Scalable Vision Learners</a></td><td></td></tr>
+<tr><td class="c">29</td><td class="c"></td><td>Masked Video Modeling: VideoMAE, Tube Masking</td><td><a href="https://arxiv.org/abs/2203.12602">VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training</a></td><td></td></tr>
+<tr><td class="c">30</td><td class="c"></td><td>Vision-Language Foundation Models: CLIP</td><td><a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 11</td></tr>
+<tr><td class="c">31</td><td class="c"></td><td>Promptable Segmentation: SAM, SAM 2</td><td><a href="https://arxiv.org/abs/2304.02643">Segment Anything</a><br><br><a href="https://arxiv.org/abs/2408.00714">SAM 2: Segment Anything in Images and Videos</a></td><td></td></tr>
+<tr><td class="c">32</td><td class="c"></td><td>Self-distillation: DINO, DINOv2</td><td><a href="https://arxiv.org/abs/2104.14294">Emerging Properties in Self-Supervised Vision Transformers</a><br><br><a href="https://arxiv.org/abs/2304.07193">DINOv2: Learning Robust Visual Features without Supervision</a></td><td></td></tr>
+<tr><td class="c">33</td><td class="c"></td><td>Generative Foundation Models: Sora, Goku</td><td></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 12</td></tr>
+<tr><td class="c">34</td><td class="c"></td><td>Parameter-efficient Fine-tuning: LoRA, QLoRA</td><td><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a><br><br><a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a></td><td>Assignment 4 Due</td></tr>
+<tr><td class="c">35</td><td class="c"></td><td>Adapting Foundation Models to Downstream Vision Tasks</td><td></td><td></td></tr>
+<tr><td class="c">36</td><td class="c"></td><td>World Models and Latent Autoregression</td><td><a href="https://arxiv.org/abs/1803.10122">World Models</a></td><td></td></tr>
+<tr><td class="schedule_week" colspan="5">WEEK 13</td></tr>
+<tr><td class="c">37</td><td class="c"></td><td>Joint-Embedding Predictive Architectures (JEPA)</td><td><a href="https://arxiv.org/abs/2301.08243">Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</a></td><td></td></tr>
+<tr><td class="c">38</td><td class="c"></td><td>Video JEPA</td><td><a href="https://arxiv.org/abs/2404.08471">Revisiting Feature Prediction for Learning Visual Representations from Video</a></td><td></td></tr>
+<tr><td class="c">39</td><td class="c"></td><td>Vision-Language-Action Models</td><td><a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a><br><br><a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model</a></td><td></td></tr>
+<tr><td class="schedule_week schedule_exam" colspan="5">END-SEMESTER EXAMINATION</td></tr>
+    </table>
+
+    <h2 id="assignments">Assignments</h2>
+    <p>There are four assignments, each worth 10% of the course grade and each open for 2-3 weeks. Release and due dates are tentative and also shown in the schedule above.</p>
+    <ul id="archive">
+      <li><span class="atitle">Assignment 1</span><p>Multi-view geometry and 3D reconstruction.<br>Due Date: TBA</p></li>
+      <li><span class="atitle">Assignment 2</span><p>Vision transformers for detection and segmentation.<br>Due Date: TBA</p></li>
+      <li><span class="atitle">Assignment 3</span><p>Neural 3D vision: NeRF and 3D Gaussian Splatting.<br>Due Date: TBA</p></li>
+      <li><span class="atitle">Assignment 4</span><p>Video understanding and vision foundation models.<br>Due Date: TBA</p></li>
+    </ul>
+
+    <h2 id="late-policy">Late Policy</h2>
+    <ul class="policy">
+      <li>You have <b>5 free late days</b> in total across all assignments.</li>
+      <li>You can use late days on any assignment, in any combination. A late day extends the deadline for an assignment by 24 hours.</li>
+      <li>Once you have used all your late days, the penalty for further late submission is TBA.</li>
+    </ul>
+
+    <h2 id="integrity">Academic Integrity &amp; Collaboration</h2>
+    <p>You are welcome to discuss assignments with classmates, but you must write your own code and submit your own work. If a classmate's idea or discussion helped you, acknowledge it in your submission. Do not share or copy code, and do not use external code unless the assignment explicitly allows it. Plagiarism is strictly prohibited and will lead to failing the course.</p>
+
+    <h2 id="references">Reference Books</h2>
+    <p>
+      [B1] R. Szeliski, <i>Computer Vision: Algorithms and Applications</i>, 2nd ed., Springer. <a href="https://szeliski.org/Book/">[online]</a><br>
+      [B2] R. Hartley and A. Zisserman, <i>Multiple View Geometry in Computer Vision</i>, 2nd ed., Cambridge University Press.<br>
+      [B3] A. Zhang, Z. C. Lipton, M. Li and A. J. Smola, <i>Dive into Deep Learning</i>. <a href="https://d2l.ai">[d2l.ai]</a><br>
+      [B4] S. J. D. Prince, <i>Understanding Deep Learning</i>, MIT Press. <a href="https://udlbook.github.io/udlbook/">[online]</a>
+    </p>
+
+    <h2>Related Courses</h2>
+    <p>If you found this course useful, you may also be interested in the following related courses:<br>
+      <a href="https://cs231n.stanford.edu/">CS231n: Deep Learning for Computer Vision</a>, Stanford<br>
+      <a href="https://learning3d.github.io/">16-825: Learning for 3D Vision</a>, CMU
+    </p>
+  </div>
+
+  <div id="footer"><p>© 2026 Soumen Basu · <a href="index.html">Back to homepage</a></p></div>
+</div>
+</body>
+</html>
